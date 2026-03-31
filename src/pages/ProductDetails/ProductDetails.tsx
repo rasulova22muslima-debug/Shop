@@ -9,6 +9,7 @@ import { useCartStore } from '../../store/useCartStore';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+
 import s from './ProductDetails.module.scss';
 
 const ProductDetails = () => {
