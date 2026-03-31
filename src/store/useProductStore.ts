@@ -8,6 +8,7 @@ interface ProductState {
   loading: boolean;
   error: string | null;
   fetchProducts: (limit: number, skip: number, sortBy?: string) => Promise<void>;
+  fetchByCategory: (category: string, limit: number, skip: number, sortBy?: string) => Promise<void>;
 }
 
 export const useProductStore = create<ProductState>((set) => ({
@@ -24,7 +25,20 @@ export const useProductStore = create<ProductState>((set) => ({
       });
       set({ products: data.products, total: data.total, loading: false });
     } catch (err) {
-      set({ error: 'Ошибка при загрузке данных', loading: false });
+      set({ error: 'Ошибка загрузки', loading: false });
+    }
+  },
+
+  fetchByCategory: async (category, limit, skip, sortBy = 'title') => {
+    set({ loading: true, error: null });
+    try {
+      const { data } = await axios.get<IProductResponse>(
+        `https://dummyjson.com/products/category/${category}`, 
+        { params: { limit, skip, sortBy, order: 'asc' } }
+      );
+      set({ products: data.products, total: data.total, loading: false });
+    } catch (err) {
+      set({ error: 'Ошибка категории', loading: false });
     }
   },
 }));

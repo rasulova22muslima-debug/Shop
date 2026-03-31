@@ -1,0 +1,30 @@
+.categoryBar {
+  padding: 20px 0;
+}
+
+.content {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.btn {
+  padding: 8px 20px;
+  background: #f8f8f8;
+  border: none;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+
+
+  &:hover {
+    background: #efefef;
+  }
+
+  &.active {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+  }
+}

@@ -1,0 +1,62 @@
+.paginationWrapper {
+  display: flex;
+  justify-content: center;
+  margin: 50px 0;
+}
+
+.pagination {
+  display: flex;
+  list-style: none;
+  gap: 20px; 
+  padding: 0;
+  align-items: center;
+
+  .pageItem {
+    display: none; 
+  }
+  :global(.break) {
+    display: none; 
+  }
+
+  .prevNext {
+    border: 1px solid #000000;
+    transition: 0.3s;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    a {
+      padding: 10px 20px;
+      display: block;
+      text-decoration: none;
+      color: #000000;
+      font-size: 24px;
+      font-weight: 700;
+      
+    }
+
+  
+    &:hover {
+      background: #000000; 
+      a {
+        color: #ffffff;
+      }
+    }
+
+   
+    &:global(.disabled) {
+      border: 1px solid #cccccc;
+      cursor: not-allowed;
+      a {
+        color: #cccccc;
+      }
+      &:hover {
+        background: transparent;
+        a {
+           color: #cccccc;
+        }
+      }
+    }
+  }
+}

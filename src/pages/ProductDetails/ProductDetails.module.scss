@@ -1,67 +1,133 @@
-@import '../../assets/scss/variables';
-
 .wrapper {
-  padding: 40px 20px;
-  max-width: $black; // или твоя переменная ширины
-  margin: 0 auto;
+  padding: 60px 0;
 }
 
-.container {
+.content {
   display: flex;
-  gap: 50px;
-  
-  @media (max-width: 768px) {
-    flex-direction: column;
-  }
+  gap: 60px;
+  align-items: center;
+
+
 }
 
 .sliderBlock {
-  flex: 1;
-  max-width: 500px;
-  background-color: $grey-bg;
-  border-radius: 12px;
+  width: 500px;
+  background: rgba(255, 255, 255, 1);
+  border-radius: 8px;
   overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+
 }
 
 .mySwiper {
-  width: 100%;
-  height: 400px;
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+  height: 500px;
+
+
+
+  :global(.swiper-button-next),
+  :global(.swiper-button-prev) {
+    color: #333;
+
+    &::after {
+      font-size: 20px;
+      font-weight: bold;
+    }
   }
+
+  :global(.swiper-pagination-bullet-active) {
+    background: #000;
+  }
+}
+
+.imageCenterer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.slideImage {
+  max-width: 100%;
+  max-height: 100%;
+
 }
 
 .info {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
-.newPrice {
-  font-size: 24px;
+.title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 42px;
   font-weight: 700;
-  color: $black;
+  margin: 0;
+  color: rgba(6, 47, 66, 1);
 }
 
-.oldPrice {
-  text-decoration: line-through;
-  color: $text-grey;
-  margin-left: 10px;
+.description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #444;
+  max-width: 550px;
+}
+
+.priceSection {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  .newPrice {
+    font-size: 36px;
+    font-weight: 400;
+    color: rgba(6, 47, 66, 1);
+  }
+
+  .oldPrice {
+    font-size: 22px;
+    color: #999;
+    text-decoration: line-through;
+  }
+
+  .discount {
+    font-size: 18px;
+    color: #ff4d4f;
+    font-weight: 600;
+  }
+}
+
+.meta {
+  font-size: 16px;
+  color: #666;
 }
 
 .addBtn {
-  background: $black;
-  color: $white;
+  width: 100%;
+  max-width: 350px;
   padding: 15px;
+  background: rgba(6, 47, 66, 1);
+  color: #fff;
   border: none;
-  cursor: pointer;
+  font-size: 18px;
   font-weight: 600;
-  transition: 0.3s;
+  cursor: pointer;
 
   &:hover {
-    opacity: 0.8;
+    background-color: #333;
   }
+
+
+}
+
+.loader,
+.error {
+  text-align: center;
+  padding: 100px;
+  font-size: 24px;
+  font-family: "Montserrat", sans-serif;
 }

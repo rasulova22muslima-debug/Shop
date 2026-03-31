@@ -1,4 +1,4 @@
-import React from 'react';
+import  type{  FC } from 'react';
 import { Link } from 'react-router-dom';
 import type { IProduct } from '../../types/product';
 import s from './ProductCard.module.scss';
@@ -7,8 +7,7 @@ interface Props {
   product: IProduct;
 }
 
-const ProductCard: React.FC<Props> = ({ product }) => {
-  // Расчет цены со скидкой
+const ProductCard: FC<Props> = ({ product }) => {
   const discountedPrice = (product.price * (1 - product.discountPercentage / 100)).toFixed(2);
 
   return (
